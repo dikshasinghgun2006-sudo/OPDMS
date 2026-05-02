@@ -1,0 +1,56 @@
+<!-- Navbar partial for authenticated pages -->
+<nav class="navbar">
+    <div class="navbar-inner">
+        <a href="{{ url_for('dashboard') }}" class="navbar-brand">
+            <div class="navbar-logo">🏥</div>
+            <div>
+                <div class="navbar-title">OPDMS</div>
+                <div class="navbar-subtitle">Hospital Management</div>
+            </div>
+        </a>
+        
+        <button class="hamburger" aria-label="Toggle navigation">☰</button>
+        
+        <ul class="navbar-nav">
+            <li>
+                <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                    📊 Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('insert_patient') }}" class="nav-link {% if request.endpoint == 'insert_patient' %}active{% endif %}">
+                    ➕ Insert
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('update_patient') }}" class="nav-link {% if request.endpoint == 'update_patient' %}active{% endif %}">
+                    ✏️ Update
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('view_patient') }}" class="nav-link {% if request.endpoint == 'view_patient' %}active{% endif %}">
+                    👁 View
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('delete_patient') }}" class="nav-link {% if request.endpoint == 'delete_patient' %}active{% endif %}">
+                    🗑️ Delete
+                </a>
+            </li>
+            <li>
+                <div class="nav-user">
+                    <div class="nav-user-avatar">{{ session.get('full_name', 'U')[0] }}</div>
+                    <div class="nav-user-info">
+                        <span class="nav-user-name">{{ session.get('full_name', 'User') }}</span>
+                        <span class="nav-user-role">{{ session.get('user_role', 'receptionist') }}</span>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <a href="{{ url_for('logout') }}" class="btn-logout">
+                    🚪 Logout
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>

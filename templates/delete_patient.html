@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="margin-bottom: 40px;">
+    <h1 style="font-size: 28px; font-weight: 800;">Retire Patient Record</h1>
+    <p style="color: var(--text-muted); font-size: 14px;">Safely delete a record after verifying the patient name.</p>
+</div>
+
+<div class="form-card" style="margin-bottom: 30px;">
+    <form method="POST">
+        <input type="hidden" name="action" value="search">
+        <div style="display: flex; gap: 16px; align-items: flex-end;">
+            <div class="field" style="flex: 1; margin-bottom: 0;">
+                <span class="label">Patient ID to Remove</span>
+                <input type="text" name="patient_id" class="input" placeholder="e.g. PAT1001" required value="{{ patient_id if patient_id }}">
+            </div>
+            <button type="submit" class="btn btn-primary btn-search">Find Record</button>
+        </div>
+    </form>
+</div>
+
+{% if patient %}
+<div class="form-card" style="border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.05);">
+    <div style="display: flex; align-items: center; gap: 24px;">
+        <div style="font-size: 48px; color: var(--danger);"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div>
+            <h3 style="margin-bottom: 8px; font-size: 20px;">Confirm Deletion for <span style="color: var(--danger);">{{ patient.name }}</span>?</h3>
+            <p style="color: var(--text-muted); font-size: 14px;">This action is irreversible. All records for ID <strong>{{ patient_id }}</strong> will be permanentely purged.</p>
+        </div>
+    </div>
+    <form method="POST" style="margin-top: 32px;">
+        <input type="hidden" name="action" value="confirm">
+        <input type="hidden" name="patient_id" value="{{ patient_id }}">
+        <div style="display: flex; gap: 16px;">
+            <button type="submit" class="btn btn-danger" style="width: auto; padding: 14px 40px;">Yes, Delete Record</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" style="width: auto; padding: 14px 40px;">Cancel & Go Back</a>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

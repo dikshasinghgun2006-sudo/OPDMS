@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="margin-bottom: 40px;">
+    <h1 style="font-size: 28px; font-weight: 800;">Register New Patient</h1>
+    <p style="color: var(--text-muted); font-size: 14px;">Fill out all mandatory information to register an outpatient record.</p>
+</div>
+
+<div class="form-card">
+    <form method="POST">
+        <div class="grid-cols-2">
+            <div class="field">
+                <span class="label">Patient ID *</span>
+                <input type="text" name="patient_id" class="input" placeholder="e.g. PAT1001" required>
+            </div>
+            <div class="field">
+                <span class="label">Full Name *</span>
+                <input type="text" name="name" class="input" placeholder="e.g. John Doe" required>
+            </div>
+            <div class="field">
+                <span class="label">Age *</span>
+                <input type="number" name="age" class="input" placeholder="e.g. 25" required>
+            </div>
+            <div class="field">
+                <span class="label">Admission Date *</span>
+                <input type="date" name="admission_date" class="input" required>
+            </div>
+            <div class="field">
+                <span class="label">Disease / Condition *</span>
+                <input type="text" name="disease" class="input" placeholder="e.g. Flu, Fever" required>
+            </div>
+            <div class="field">
+                <span class="label">Fees Amount (₹) *</span>
+                <input type="number" name="fees_amount" step="0.01" class="input" placeholder="e.g. 500" required>
+            </div>
+            <div class="field">
+                <span class="label">Discharge Date (Optional)</span>
+                <input type="date" name="discharge_date" class="input">
+            </div>
+        </div>
+        <div style="display: flex; gap: 16px; margin-top: 24px;">
+            <button type="submit" class="btn btn-primary" style="width: auto; padding: 14px 40px;">Register Patient</button>
+            <button type="reset" class="btn btn-secondary" style="width: auto; padding: 14px 40px;">Clear Form</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

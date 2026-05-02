@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block auth_content %}
+<div class="form-card" style="width: 440px; margin: 0 auto; padding: 48px;">
+    <div style="text-align: center; margin-bottom: 32px;">
+        <i class="fa-solid fa-hospital-user" style="font-size: 48px; color: var(--accent); margin-bottom: 24px;"></i>
+        <h1 style="font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 8px;">OPDMS Login</h1>
+        <p style="color: var(--text-muted); font-size: 14px;">Secure Access for Hospital Staff</p>
+    </div>
+    <form method="POST">
+        <div class="field">
+            <span class="label">Username</span>
+            <input type="text" name="username" class="input" placeholder="e.g. admin" required>
+        </div>
+        <div class="field">
+            <span class="label">Password</span>
+            <input type="password" name="password" class="input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Login to Dashboard</button>
+    </form>
+    <div style="text-align: center; margin-top: 24px;">
+        <a href="#" style="font-size: 14px; opacity: 0.7;">Forgot Password? (Contact Admin)</a>
+    </div>
+</div>
+{% endblock %}
