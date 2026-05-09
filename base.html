@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPDMS | Hospital Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    {% if session.get('user_id') %}
+    <div class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-hospital-user"></i>
+            <span>OPDMS</span>
+        </div>
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="nav-item">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+            <a href="{{ url_for('insert_patient') }}" class="nav-item">
+                <i class="fa-solid fa-user-plus"></i> Insert Patient
+            </a>
+            <a href="{{ url_for('update_patient') }}" class="nav-item">
+                <i class="fa-solid fa-user-pen"></i> Update Patient
+            </a>
+            <a href="{{ url_for('delete_patient') }}" class="nav-item">
+                <i class="fa-solid fa-user-minus"></i> Delete Patient
+            </a>
+            <a href="{{ url_for('view_patient') }}" class="nav-item">
+                <i class="fa-solid fa-users-viewfinder"></i> View Patients
+            </a>
+            <a href="{{ url_for('export_csv') }}" class="nav-item">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+            </a>
+            <div class="divider"></div>
+            <a href="{{ url_for('logout') }}" class="nav-item logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </nav>
+    </div>
+    <div class="main-content">
+        <header>
+            <div class="user-info">
+                <span>Welcome, <strong>{{ session.get('username') }}</strong> ({{ session.get('role') }})</span>
+            </div>
+        </header>
+        <div class="content-body">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    {% else %}
+    <div class="auth-wrapper">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block auth_content %}{% endblock %}
+    </div>
+    {% endif %}
+</body>
+</html>
